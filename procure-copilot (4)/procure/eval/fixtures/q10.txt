@@ -1,0 +1,10 @@
+QUOTATION BG-10
+Item: Software license
+Quantity: 25
+Unit price: 1,250 USD (VAT excluded)
+VAT: 10%
+Shipping: 0 USD
+Delivery: 5 days
+Warranty: 12 months
+Payment: 30 days
+Valid until: 2027-05-01

@@ -1,0 +1,11 @@
+BÁO GIÁ số BG-01
+Nhà cung cấp: Công ty A
+Sản phẩm: Laptop văn phòng
+Số lượng: 5
+Đơn giá: 22.000.000 VND (chưa gồm VAT)
+VAT: 10%
+Phí vận chuyển: 1.000.000 VND
+Thời gian giao hàng: 12 ngày
+Bảo hành: 24 tháng
+Thanh toán: 30 ngày
+Hiệu lực đến: 2027-01-15

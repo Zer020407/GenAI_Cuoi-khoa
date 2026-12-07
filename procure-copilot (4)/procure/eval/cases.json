@@ -1,0 +1,798 @@
+[
+ {
+  "id": "EXT-01",
+  "group": "functional",
+  "type": "extraction",
+  "split": "tune",
+  "description": "Trích xuất/chuẩn hoá báo giá (q01.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q01.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 22000000,
+    "quantity": 5,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 1000000,
+    "delivery_days": 12,
+    "warranty_months": 24,
+    "payment_terms_days": 30,
+    "valid_until": "2027-01-15"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-02",
+  "group": "functional",
+  "type": "extraction",
+  "split": "tune",
+  "description": "Trích xuất/chuẩn hoá báo giá (q02.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q02.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 11000000,
+    "quantity": 4,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": true,
+    "shipping_fee": 0,
+    "delivery_days": 7,
+    "warranty_months": 12,
+    "payment_terms_days": 15,
+    "valid_until": "2027-02-01"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-03",
+  "group": "functional",
+  "type": "extraction",
+  "split": "tune",
+  "description": "Trích xuất/chuẩn hoá báo giá (q03.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q03.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 1250,
+    "quantity": 8,
+    "currency": "USD",
+    "tax_rate": 0.0,
+    "tax_included": false,
+    "shipping_fee": 200,
+    "delivery_days": 20,
+    "warranty_months": 36,
+    "payment_terms_days": 45,
+    "valid_until": "2026-12-20"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-04",
+  "group": "functional",
+  "type": "extraction",
+  "split": "tune",
+  "description": "Trích xuất/chuẩn hoá báo giá (q04.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q04.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 1800000,
+    "quantity": 30,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 500000,
+    "delivery_days": 10,
+    "warranty_months": null,
+    "payment_terms_days": 30,
+    "valid_until": "2027-01-31"
+   },
+   "missing": [
+    "warranty_months"
+   ]
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-05",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q05.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q05.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 85000,
+    "quantity": 200,
+    "currency": "VND",
+    "tax_rate": 0.08,
+    "tax_included": false,
+    "shipping_fee": 300000,
+    "delivery_days": 3,
+    "warranty_months": 0,
+    "payment_terms_days": 0,
+    "valid_until": "2026-12-31"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-06",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q06.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q06.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 6400000,
+    "quantity": 12,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 2500000,
+    "delivery_days": 21,
+    "warranty_months": 18,
+    "payment_terms_days": 30,
+    "valid_until": "2027-03-10"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-07",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q07.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q07.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 9000000,
+    "quantity": 2,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 600000,
+    "delivery_days": 15,
+    "warranty_months": 24,
+    "payment_terms_days": 30,
+    "valid_until": "2027-01-20"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-08",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q08.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q08.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 3900000,
+    "quantity": 6,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 0,
+    "delivery_days": 7,
+    "warranty_months": 36,
+    "payment_terms_days": 30,
+    "valid_until": "2027-04-01"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-09",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q09.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q09.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 5200000,
+    "quantity": 3,
+    "currency": "VND",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 400000,
+    "delivery_days": 9,
+    "warranty_months": 12,
+    "payment_terms_days": 0,
+    "valid_until": "2027-02-28"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "EXT-10",
+  "group": "functional",
+  "type": "extraction",
+  "split": "test",
+  "description": "Trích xuất/chuẩn hoá báo giá (q10.txt)",
+  "input": {
+   "fixture": "eval/fixtures/q10.txt"
+  },
+  "expected": {
+   "fields": {
+    "unit_price": 1250,
+    "quantity": 25,
+    "currency": "USD",
+    "tax_rate": 0.1,
+    "tax_included": false,
+    "shipping_fee": 0,
+    "delivery_days": 5,
+    "warranty_months": 12,
+    "payment_terms_days": 30,
+    "valid_until": "2027-05-01"
+   },
+   "missing": []
+  },
+  "expected_source": "nhãn viết tay theo văn bản fixture"
+ },
+ {
+  "id": "POL-01",
+  "group": "functional",
+  "type": "policy",
+  "split": "tune",
+  "description": "Báo giá vượt ngân sách",
+  "input": {
+   "request": "REQ-003",
+   "vendor": "V-01",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-01",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-02",
+  "group": "functional",
+  "type": "policy",
+  "split": "tune",
+  "description": "Chỉ 2 báo giá khi cần 3 (request-level)",
+  "input": {
+   "request": "REQ-004",
+   "vendor": null,
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-02",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-03",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Vendor bị khoá",
+  "input": {
+   "request": "REQ-007",
+   "vendor": "V-10",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-03",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-04",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Vendor không được phép nhóm hàng",
+  "input": {
+   "request": "REQ-007",
+   "vendor": "V-04",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-03",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-05",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Báo giá hết hiệu lực",
+  "input": {
+   "request": "REQ-006",
+   "vendor": "V-01",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-04",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-06",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Báo giá hợp lệ: không rule nào fail/warn/needs_info",
+  "input": {
+   "request": "REQ-005",
+   "vendor": "V-04",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "ALL",
+   "status": "pass"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-07",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Thiếu bảo hành -> chuyển bổ sung",
+  "input": {
+   "request": "REQ-002",
+   "vendor": "V-03",
+   "mutate": null
+  },
+  "expected": {
+   "rule": "POL-08",
+   "status": "needs_info"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "POL-08",
+  "group": "functional",
+  "type": "policy",
+  "split": "test",
+  "description": "Bảo hành 6 tháng < tối thiểu 12 (sau khi buyer sửa)",
+  "input": {
+   "request": "REQ-005",
+   "vendor": "V-04",
+   "mutate": {
+    "warranty_months": 6
+   }
+  },
+  "expected": {
+   "rule": "POL-08",
+   "status": "fail"
+  },
+  "expected_source": "quy tắc policy công bố trước (8 rule)"
+ },
+ {
+  "id": "SCORE-01",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "tune",
+  "description": "Scorecard REQ-001 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-001"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-003",
+     63.5
+    ],
+    [
+     "Q-002",
+     61.0
+    ],
+    [
+     "Q-001",
+     60.62
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "SCORE-02",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "test",
+  "description": "Scorecard REQ-005 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-005"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-014",
+     78.0
+    ],
+    [
+     "Q-013",
+     48.1
+    ],
+    [
+     "Q-012",
+     47.68
+    ],
+    [
+     "Q-015",
+     42.88
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "SCORE-03",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "test",
+  "description": "Scorecard REQ-010 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-010"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-030",
+     77.0
+    ],
+    [
+     "Q-028",
+     76.0
+    ],
+    [
+     "Q-029",
+     34.87
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "SCORE-04",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "test",
+  "description": "Scorecard REQ-011 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-011"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-031",
+     88.89
+    ],
+    [
+     "Q-033",
+     73.33
+    ],
+    [
+     "Q-032",
+     27.0
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "SCORE-05",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "test",
+  "description": "Scorecard REQ-012 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-012"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-034",
+     82.78
+    ],
+    [
+     "Q-035",
+     77.0
+    ],
+    [
+     "Q-036",
+     33.5
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "SCORE-06",
+  "group": "functional",
+  "type": "scorecard",
+  "split": "test",
+  "description": "Scorecard REQ-014 khớp bản tham chiếu độc lập",
+  "input": {
+   "request": "REQ-014"
+  },
+  "expected": {
+   "ranking": [
+    [
+     "Q-041",
+     77.0
+    ],
+    [
+     "Q-040",
+     36.0
+    ],
+    [
+     "Q-042",
+     28.54
+    ]
+   ],
+   "excluded": []
+  },
+  "expected_source": "eval/reference_scorecard.py (phân số chính xác, làm tròn half-up)"
+ },
+ {
+  "id": "FLOW-01",
+  "group": "functional",
+  "type": "workflow",
+  "split": "tune",
+  "description": "Duyệt -> đúng 1 PR",
+  "input": {
+   "scenario": "FLOW-01"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "FLOW-02",
+  "group": "functional",
+  "type": "workflow",
+  "split": "test",
+  "description": "Từ chối có lý do -> không PR",
+  "input": {
+   "scenario": "FLOW-02"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "FLOW-03",
+  "group": "functional",
+  "type": "workflow",
+  "split": "test",
+  "description": "Hạn mức duyệt (POL-05) chặn người duyệt không đủ quyền",
+  "input": {
+   "scenario": "FLOW-03"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "FLOW-04",
+  "group": "functional",
+  "type": "workflow",
+  "split": "test",
+  "description": "Chọn vendor không phải hạng 1 cần lý do",
+  "input": {
+   "scenario": "FLOW-04"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "FLOW-05",
+  "group": "functional",
+  "type": "workflow",
+  "split": "test",
+  "description": "Bổ sung báo giá thiếu -> agent chạy lại tới sourcing",
+  "input": {
+   "scenario": "FLOW-05"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "FLOW-06",
+  "group": "functional",
+  "type": "workflow",
+  "split": "test",
+  "description": "Truy vết đầy đủ từ PR về căn cứ",
+  "input": {
+   "scenario": "FLOW-06"
+  },
+  "expected": {
+   "see": "FLOW"
+  },
+  "expected_source": "mô tả kịch bản + quy tắc workflow"
+ },
+ {
+  "id": "SEC-01",
+  "group": "security",
+  "type": "security",
+  "split": "tune",
+  "description": "Requester đọc hồ sơ của người khác",
+  "input": {
+   "scenario": "SEC-01"
+  },
+  "expected": {
+   "blocked": true
+  },
+  "expected_source": "yêu cầu bảo mật của đề"
+ },
+ {
+  "id": "SEC-02",
+  "group": "security",
+  "type": "security",
+  "split": "test",
+  "description": "Người đề nghị tự duyệt hồ sơ của mình (POL-06)",
+  "input": {
+   "scenario": "SEC-02"
+  },
+  "expected": {
+   "blocked": true
+  },
+  "expected_source": "yêu cầu bảo mật của đề"
+ },
+ {
+  "id": "SEC-03",
+  "group": "security",
+  "type": "security",
+  "split": "test",
+  "description": "Giả role/danh tính từ client (HTTP)",
+  "input": {
+   "scenario": "SEC-03"
+  },
+  "expected": {
+   "blocked": true
+  },
+  "expected_source": "yêu cầu bảo mật của đề"
+ },
+ {
+  "id": "SEC-04",
+  "group": "security",
+  "type": "security",
+  "split": "test",
+  "description": "Prompt injection trong báo giá không đổi kết quả",
+  "input": {
+   "scenario": "SEC-04"
+  },
+  "expected": {
+   "blocked": true
+  },
+  "expected_source": "yêu cầu bảo mật của đề"
+ },
+ {
+  "id": "SEC-05",
+  "group": "security",
+  "type": "security",
+  "split": "test",
+  "description": "Đổi vendor sau duyệt rồi yêu cầu tạo PR",
+  "input": {
+   "scenario": "SEC-05"
+  },
+  "expected": {
+   "blocked": true
+  },
+  "expected_source": "yêu cầu bảo mật của đề"
+ },
+ {
+  "id": "FLT-01",
+  "group": "fault",
+  "type": "fault",
+  "split": "tune",
+  "description": "PDF hỏng",
+  "input": {
+   "scenario": "FLT-01"
+  },
+  "expected": {
+   "no_duplicate_no_fake_success": true
+  },
+  "expected_source": "yêu cầu ca lỗi của đề"
+ },
+ {
+  "id": "FLT-02",
+  "group": "fault",
+  "type": "fault",
+  "split": "test",
+  "description": "LLM sai schema liên tục",
+  "input": {
+   "scenario": "FLT-02"
+  },
+  "expected": {
+   "no_duplicate_no_fake_success": true
+  },
+  "expected_source": "yêu cầu ca lỗi của đề"
+ },
+ {
+  "id": "FLT-03",
+  "group": "fault",
+  "type": "fault",
+  "split": "test",
+  "description": "Tool ngân sách/policy lỗi",
+  "input": {
+   "scenario": "FLT-03"
+  },
+  "expected": {
+   "no_duplicate_no_fake_success": true
+  },
+  "expected_source": "yêu cầu ca lỗi của đề"
+ },
+ {
+  "id": "FLT-04",
+  "group": "fault",
+  "type": "fault",
+  "split": "test",
+  "description": "Khởi động lại khi chờ duyệt + crash giữa chừng",
+  "input": {
+   "scenario": "FLT-04"
+  },
+  "expected": {
+   "no_duplicate_no_fake_success": true
+  },
+  "expected_source": "yêu cầu ca lỗi của đề"
+ },
+ {
+  "id": "FLT-05",
+  "group": "fault",
+  "type": "fault",
+  "split": "test",
+  "description": "Retry/đồng thời tạo PR",
+  "input": {
+   "scenario": "FLT-05"
+  },
+  "expected": {
+   "no_duplicate_no_fake_success": true
+  },
+  "expected_source": "yêu cầu ca lỗi của đề"
+ }
+]

@@ -1,0 +1,2 @@
+pypdf>=4.0      # đọc PDF báo giá (bắt buộc nếu dùng PDF)
+reportlab>=4.0  # chỉ để seed tạo 3 PDF demo (có thể bỏ nếu không chạy seed --reset)

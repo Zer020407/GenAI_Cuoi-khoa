@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý mua sắm doanh nghiệp</title>
+<style>
+:root{--ink:#12232b;--ink2:#4a5b64;--mute:#7b8b93;--line:#d5dde1;--surface:#f2f5f6;--card:#fff;--rail:#12232b;--rail2:#1d3541;
+--teal:#0e7c86;--teal-d:#0a5961;--teal-s:#e0f1f2;--amber:#b7791f;--amber-s:#fbf1dc;--red:#b3261e;--red-s:#fbe6e4;--green:#1b7f4b;--green-s:#e0f2e8;--blue-s:#e6edf5;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf0;--ink2:#b5c3ca;--mute:#8c9ca4;--line:#2c414c;--surface:#0e1a20;--card:#15262e;--rail:#0a1419;--rail2:#16282f;--teal-s:#123a40;--amber-s:#3a2d12;--red-s:#3d1a18;--green-s:#13301f;--blue-s:#1a2a3a;--teal:#3bb3be}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button{cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:6px}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 8px;width:100%}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 3px}
+#app{min-height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--rail);color:#eaf2f4}
+.top h1{font-size:15px;margin:0;font-weight:600;flex:1}
+.top .who{font-size:13px;opacity:.9}
+.top .btn{color:#12232b}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid transparent;white-space:nowrap}
+.b-real{background:var(--green-s);color:var(--green)}.b-mock{background:var(--amber-s);color:var(--amber);border-color:var(--amber)}
+.b-gray{background:var(--blue-s);color:var(--ink2)}.b-ok{background:var(--green-s);color:var(--green)}.b-warn{background:var(--amber-s);color:var(--amber)}.b-bad{background:var(--red-s);color:var(--red)}.b-info{background:var(--teal-s);color:var(--teal-d)}
+.shell{display:grid;grid-template-columns:330px 1fr;min-height:calc(100vh - 46px)}
+@media (max-width:860px){.shell{grid-template-columns:1fr}}
+.rail{background:var(--rail);color:#dbe6ea;padding:12px;overflow:auto;max-height:calc(100vh - 46px)}
+.rail .item{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid transparent;color:inherit;padding:8px 10px;border-radius:0 6px 6px 0}
+.rail .item:hover{background:var(--rail2)}
+.rail .item[aria-current=true]{background:var(--rail2);border-left-color:#4cc3cf}
+.rail .id{font-family:var(--mono);font-size:12px;opacity:.75}.rail .tt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{padding:18px 22px;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.mute{color:var(--mute)}.small{font-size:12px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink2);font-weight:600}td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+.pipe{display:flex;gap:0;margin:8px 0 14px;flex-wrap:wrap}
+.pipe div{flex:1;min-width:92px;padding:6px 8px;font-size:12px;border-bottom:3px solid var(--line);color:var(--mute)}
+.pipe div.on{border-color:var(--teal);color:var(--ink);font-weight:600}.pipe div.past{border-color:var(--teal);color:var(--ink2)}
+.pipe div.bad{border-color:var(--red);color:var(--red);font-weight:600}.pipe div.warn{border-color:var(--amber);color:var(--amber);font-weight:600}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:8px 12px;border-bottom:2px solid transparent;color:var(--ink2)}
+.tabs button[aria-selected=true]{border-color:var(--teal);color:var(--ink);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;min-width:60px}.bar i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.rule{display:inline-block;margin:1px 2px 1px 0;padding:0 6px;border-radius:4px;font-size:11px;font-family:var(--mono)}
+.rule.pass{background:var(--green-s);color:var(--green)}.rule.fail{background:var(--red-s);color:var(--red)}.rule.warn{background:var(--amber-s);color:var(--amber)}.rule.needs_info{background:var(--blue-s);color:var(--ink2);border:1px dashed var(--mute)}
+.notice{padding:8px 12px;border-radius:6px;margin:8px 0;border-left:4px solid var(--teal);background:var(--teal-s)}
+.notice.warn{border-color:var(--amber);background:var(--amber-s)}.notice.bad{border-color:var(--red);background:var(--red-s)}
+.toast{position:fixed;right:16px;bottom:16px;max-width:420px;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--surface);z-index:50}
+.toast.bad{background:var(--red);color:#fff}
+dialog{border:1px solid var(--line);border-radius:10px;padding:18px;width:min(560px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.login{max-width:420px;margin:8vh auto;padding:0 16px}
+.acct{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px}
+.reason{margin:4px 0;padding-left:10px;border-left:3px solid var(--line)}
+blockquote{margin:4px 0;padding:6px 10px;background:var(--surface);border-radius:6px;font-size:12px;white-space:pre-wrap}
+@media (prefers-reduced-motion:no-preference){.toast{animation:in .15s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const S={token:sessionStorage.getItem('tk')||null,user:null,cfg:null,list:[],sel:null,d:null,tab:'quotes',run:null,vendors:[]};
+const STATUS={draft:'Nháp',policy_review:'Đang phân tích',need_info:'Cần bổ sung',sourcing:'Chọn vendor',pending_approval:'Chờ duyệt',approved:'Đã duyệt',rejected:'Bị từ chối',pr_created:'Đã tạo PR'};
+const SCLS={draft:'b-gray',policy_review:'b-info',need_info:'b-warn',sourcing:'b-info',pending_approval:'b-warn',approved:'b-ok',rejected:'b-bad',pr_created:'b-ok'};
+const ROLE={requester:'Người yêu cầu',buyer:'Chuyên viên mua sắm',approver:'Người phê duyệt'};
+const FIELD={quantity:'Số lượng',unit_price:'Đơn giá',currency:'Tiền tệ',tax_rate:'VAT (0.1 = 10%)',tax_included:'Đơn giá đã gồm VAT?',shipping_fee:'Phí vận chuyển',delivery_days:'Giao hàng (ngày)',warranty_months:'Bảo hành (tháng)',payment_terms_days:'Thanh toán (ngày)',valid_until:'Hiệu lực đến'};
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?'':v)}for(const c of k.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
+const vnd=n=>n==null?'—':new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
+const badge=(t,c)=>h('span',{class:'badge '+c},t);
+async function api(p,{method='GET',body}={}){const r=await fetch('/api'+p,{method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch{}if(!r.ok){if(r.status===401&&S.token&&p!=='/login')logout(true);throw Object.assign(new Error(j.error||('Lỗi '+r.status)),{code:j.code,status:r.status})}return j}
+function toast(m,bad){const t=h('div',{class:'toast'+(bad?' bad':''),role:'status'},m);document.body.append(t);setTimeout(()=>t.remove(),bad?7000:3500)}
+async function act(fn,ok){try{const r=await fn();if(ok)toast(ok);return r}catch(e){toast(e.message,true)}}
+function logout(expired){S.token=null;S.user=null;S.d=null;S.sel=null;sessionStorage.removeItem('tk');render();if(expired)toast('Phiên đã hết hạn, vui lòng đăng nhập lại',true)}
+
+async function boot(){try{S.cfg=await api('/config')}catch{S.cfg={llm_mode:'unavailable'}}
+ if(S.token){try{S.user=await api('/me');S.vendors=await api('/vendors');await loadList()}catch{S.token=null}}render()}
+async function loadList(){S.list=await api('/requests')}
+async function open(id){S.sel=id;S.d=await api('/requests/'+id);render()}
+async function refresh(){await loadList();if(S.sel)S.d=await api('/requests/'+S.sel);render()}
+
+const DEMO=[['an.requester','Người yêu cầu'],['binh.requester','Người yêu cầu'],['chi.buyer','Chuyên viên mua sắm'],['dung.buyer','Chuyên viên mua sắm'],['hung.approver','Phê duyệt, hạn mức 300 triệu'],['lan.approver','Phê duyệt, hạn mức 2 tỷ']];
+function loginView(){const u=h('input',{id:'u',value:'chi.buyer',autocomplete:'username'}),p=h('input',{id:'p',type:'password',value:'demo123',autocomplete:'current-password'});
+ const go=async()=>{const r=await act(()=>api('/login',{method:'POST',body:{username:u.value,password:p.value}}));if(!r)return;S.token=r.token;sessionStorage.setItem('tk',r.token);S.user=r.user;S.vendors=await api('/vendors');await loadList();render()};
+ return h('div',{class:'login'},h('h1',{style:'font-size:20px;margin-bottom:4px'},'Trợ lý mua sắm doanh nghiệp'),
+  h('p',{class:'mute'},'Đề xuất có lý do. Quyết định có người chịu trách nhiệm.'),llmBadge(),
+  h('div',{class:'card',style:'margin-top:12px'},h('h3',{},'Tài khoản demo (mật khẩu demo123)'),DEMO.map(([n,d])=>h('button',{class:'btn acct',onclick:()=>{u.value=n}},h('b',{},n),' ',h('span',{class:'mute small'},d))),
+   h('label',{for:'u'},'Tên đăng nhập'),u,h('label',{for:'p'},'Mật khẩu'),p,h('div',{style:'margin-top:12px'},h('button',{class:'btn primary',onclick:go},'Đăng nhập'))))}
+function llmBadge(){const m=S.cfg&&S.cfg.llm_mode;return m==='real'?badge('LLM thật: '+S.cfg.llm_model,'b-real'):m==='mock'?badge('LLM GIẢ LẬP (chỉ để test)','b-mock'):badge('Chưa cấu hình LLM: '+(S.cfg&&S.cfg.llm_model||''),'b-bad')}
+
+function render(){const a=document.getElementById('app');a.replaceChildren();if(!S.user){a.append(loginView());return}
+ a.append(h('div',{class:'top'},h('h1',{},'Trợ lý mua sắm doanh nghiệp'),llmBadge(),h('span',{class:'who'},S.user.name+' · '+ROLE[S.user.role]),h('button',{class:'btn',onclick:()=>logout()},'Đăng xuất')),
+  h('div',{class:'shell'},rail(),h('main',{class:'main'},S.d?detail():h('div',{class:'notice'},'Chọn một hồ sơ ở bên trái hoặc tạo yêu cầu mới.'))))}
+function rail(){return h('nav',{class:'rail','aria-label':'Danh sách hồ sơ'},h('button',{class:'btn primary',style:'width:100%;margin-bottom:10px',onclick:newReqDlg},'Tạo yêu cầu mới'),
+  S.list.length?S.list.map(r=>h('button',{class:'item','aria-current':String(S.sel===r.id),onclick:()=>act(()=>open(r.id))},
+   h('span',{class:'id'},r.id+' · '+r.requester_name),h('span',{class:'tt'},r.title),h('span',{class:'small'},badge(STATUS[r.status],SCLS[r.status]),' ',vnd(r.budget_vnd)))):h('p',{class:'small'},'Chưa có hồ sơ nào bạn được xem.'))}
+
+function pipe(st){const steps=['Nháp','Phân tích','Chọn vendor','Chờ duyệt','Đã duyệt','PR'];const idx={draft:0,policy_review:1,need_info:1,sourcing:2,pending_approval:3,rejected:3,approved:4,pr_created:5}[st];
+ return h('div',{class:'pipe'},steps.map((s,i)=>h('div',{class:i<idx?'past':i===idx?(st==='rejected'?'bad':st==='need_info'?'warn':'on'):''},s+(i===idx&&st==='rejected'?' (từ chối)':i===idx&&st==='need_info'?' (cần bổ sung)':''))))}
+
+function detail(){const d=S.d,r=d.request,A=d.actions;
+ const head=h('div',{class:'card'},h('div',{class:'row'},h('div',{class:'grow'},h('h2',{style:'margin:0;font-size:18px'},r.title),h('div',{class:'mute small'},r.id+' · '+d.category_label+' · SL '+r.quantity+' · giao ≤ '+r.max_delivery_days+' ngày')),
+   h('div',{},h('div',{class:'small mute'},'Ngân sách'),h('b',{},vnd(r.budget_vnd)))),pipe(r.status),
+  r.status_reason&&h('div',{class:'notice'+(r.status==='need_info'?' warn':r.status==='rejected'?' bad':'')},r.status_reason),
+  h('div',{class:'row'},A.run_agent&&h('button',{class:'btn primary',id:'runbtn',onclick:runAgent},'Chạy AI agent'),A.add_quote&&h('button',{class:'btn',onclick:addQuoteDlg},'Thêm báo giá'),S.user.id===r.requester_id&&['draft','need_info'].includes(r.status)&&h('button',{class:'btn',onclick:editReqDlg},'Sửa ngân sách / số lượng / hạn giao')));
+ const tabs=[['quotes','Báo giá & policy'],['score','Scorecard & đề xuất'],['approve','Phê duyệt & PR'],['log','Nhật ký & trace']];
+ return h('div',{},head,S.run&&runPanel(),h('div',{class:'tabs',role:'tablist'},tabs.map(([k,t])=>h('button',{role:'tab','aria-selected':String(S.tab===k),onclick:()=>{S.tab=k;render()}},t))),
+  ({quotes:quotesTab,score:scoreTab,approve:approveTab,log:logTab})[S.tab]())}
+function runPanel(){const r=S.run;return h('div',{class:'card'},h('h3',{},'Kết quả lần chạy agent ',badge(r.outcome==='analyzed'?'hoàn tất':r.outcome==='need_info'?'cần bổ sung':r.outcome==='noop'?'không can thiệp':'dừng có lý do',r.outcome==='analyzed'?'b-ok':'b-warn')),
+  h('div',{class:'small mute'},`${r.steps||0} bước · ${r.tokens||0} token · LLM: ${r.llm_mode||'—'}${r.resumed?' · tiếp tục từ checkpoint':''}`),(r.reasons||[]).map(x=>h('div',{class:'reason'},x)))}
+async function runAgent(e){const b=e.target;b.disabled=true;b.textContent='Agent đang chạy…';const r=await act(()=>api(`/requests/${S.sel}/agent/run`,{method:'POST'}));b.disabled=false;if(r){S.run=r;S.tab=r.outcome==='analyzed'?'score':'quotes'}await refresh()}
+
+function ruleChips(rs){return (rs||[]).map(x=>h('span',{class:'rule '+x.status,title:x.detail},x.rule_id))}
+function quotesTab(){const d=S.d,P=d.policy;const rl=P.request_rules[0];
+ return h('div',{},h('div',{class:'notice'+(rl.status==='pass'?'':' warn')},h('b',{},rl.rule_id+': '),rl.detail),
+  h('div',{class:'card scroll'},h('table',{},h('thead',{},h('tr',{},['Báo giá','Nhà cung cấp','Nguồn','Tổng chi phí','Giao','Bảo hành','Thanh toán','Hiệu lực','Policy','Trạng thái'].map((t,i)=>h('th',{class:[3,4,5,6].includes(i)?'n':''},t)))),
+   h('tbody',{},d.quotes.map(q=>[h('tr',{},h('td',{class:'mono'},q.id),h('td',{},q.vendor_name,q.vendor_status!=='active'&&[' ',badge('bị khoá','b-bad')]),h('td',{},q.source_type||'—'),
+    h('td',{class:'n'},vnd(q.data.total_vnd)),h('td',{class:'n'},q.data.delivery_days??'—'),h('td',{class:'n'},q.data.warranty_months??'—'),h('td',{class:'n'},q.data.payment_terms_days??'—'),h('td',{},q.data.valid_until||'—'),
+    h('td',{},ruleChips(P.quotes[q.id])),h('td',{},badge(({raw:'chưa trích xuất',ok:'đủ dữ liệu',incomplete:'thiếu/mâu thuẫn',extraction_failed:'trích xuất lỗi'})[q.status]||q.status,q.status==='ok'?'b-ok':q.status==='raw'?'b-gray':'b-warn'),
+     q.flags.injection&&[' ',badge('⚠ chỉ dẫn đáng ngờ đã bị bỏ qua','b-bad')],q.flags.ungrounded&&[' ',badge('số chưa kiểm chứng được','b-warn')])),
+    (q.status==='incomplete'||q.status==='extraction_failed')&&d.actions.add_quote&&h('tr',{},h('td',{colspan:10},suppForm(q)))])))),
+  h('p',{class:'small mute'},'Chip policy: xanh = đạt, đỏ = vi phạm, vàng = cảnh báo, nét đứt = thiếu dữ liệu. Di chuột để xem chi tiết/rule ID.'))}
+function suppForm(q){const miss=q.missing.filter(m=>FIELD[m]);const ins={};const conflict=q.missing.includes('conflict:total_mismatch');
+ const mk=f=>{let i;if(f==='tax_included')i=h('select',{},h('option',{value:''},'—'),h('option',{value:'true'},'Đã gồm VAT'),h('option',{value:'false'},'Chưa gồm VAT'));
+  else if(f==='currency')i=h('select',{},['','VND','USD','EUR'].map(c=>h('option',{value:c},c||'—')));else i=h('input',{type:f==='valid_until'?'date':'text',inputmode:'decimal'});ins[f]=i;return h('div',{style:'min-width:150px'},h('label',{},FIELD[f]),i)};
+ return h('div',{class:'notice warn'},h('b',{},q.id+' cần xử lý: '),q.missing.join(', ')||(q.flags.extraction_error||''),
+  h('div',{class:'row'},miss.map(mk),h('button',{class:'btn primary',style:'margin-top:20px',onclick:()=>{const f={};for(const[k,i]of Object.entries(ins)){if(i.value!=='')f[k]=i.value==='true'?true:i.value==='false'?false:i.value}if(!Object.keys(f).length)return toast('Nhập ít nhất một trường',true);act(async()=>{await api('/quotes/'+q.id,{method:'PATCH',body:{fields:f}});await refresh()},'Đã bổ sung — hãy chạy lại AI agent')}},'Lưu bổ sung'),
+   conflict&&h('button',{class:'btn',style:'margin-top:20px',onclick:()=>act(async()=>{await api('/quotes/'+q.id,{method:'PATCH',body:{fields:{total_stated:null}}});await refresh()},'Đã xoá tổng ghi trên báo giá (mâu thuẫn)')},'Bỏ “tổng cộng” ghi trên báo giá')))}
+
+function scoreTab(){const d=S.d,sc=d.scorecard,rec=d.recommendation,A=d.actions;if(!sc)return h('div',{class:'notice'},'Chưa có scorecard. Chuyên viên mua sắm hãy chạy AI agent.');
+ const sel=d.request.selected_quote_id;let chosen=sel||(sc.rows[0]&&sc.rows[0].quote_id);const note=h('textarea',{placeholder:'Lý do chọn khác hạng 1 (≥10 ký tự)'});
+ const W=sc.weights,names={cost:'Chi phí',delivery:'Giao hàng',warranty:'Bảo hành',payment:'Thanh toán',risk:'Rủi ro'};
+ const out=[];
+ if(!sc.fresh)out.push(h('div',{class:'notice warn'},'Scorecard đã cũ vì dữ liệu báo giá thay đổi — chạy lại AI agent.'));
+ out.push(h('div',{class:'card scroll'},h('h3',{},'Scorecard (backend tính, công thức công bố)'),h('table',{},h('thead',{},h('tr',{},A.select&&h('th',{},''),h('th',{},'Hạng'),h('th',{},'Báo giá'),h('th',{},'Nhà cung cấp'),h('th',{class:'n'},'Điểm'),Object.keys(W).map(k=>h('th',{},names[k]+' ('+Math.round(W[k]*100)+'%)')),h('th',{class:'n'},'Tổng chi phí'))),
+  h('tbody',{},sc.rows.map(r=>h('tr',{},A.select&&h('td',{},h('input',{type:'radio',name:'pick','aria-label':'Chọn '+r.quote_id,style:'width:auto',checked:r.quote_id===chosen,onchange:()=>{chosen=r.quote_id}})),h('td',{},'#'+r.rank),h('td',{class:'mono'},r.quote_id+(r.quote_id===sel?' ✓':'')),h('td',{},r.vendor_name),h('td',{class:'n'},h('b',{},r.total_score)),
+   Object.keys(W).map(k=>h('td',{},h('div',{class:'bar',title:Math.round(r.scores[k]*100)+'%'},h('i',{style:'width:'+Math.round(r.scores[k]*100)+'%'})))),h('td',{class:'n'},vnd(r.total_vnd)))))),
+  sc.excluded&&sc.excluded.length>0&&h('p',{class:'small'},'Bị loại khỏi xếp hạng: ',sc.excluded.map(x=>x.quote_id+' ('+x.rules.join(', ')+')').join('; ')),h('p',{class:'small mute'},sc.formula)));
+ if(rec)out.push(h('div',{class:'card'},h('h3',{},'Đề xuất của AI ',badge(rec.generated_by==='llm'?'viết bởi LLM ('+rec.llm_mode+')':'mẫu dự phòng, không dùng LLM',rec.generated_by==='llm'?'b-info':'b-warn')),
+  h('p',{},rec.summary),rec.reasons.map(x=>h('div',{class:'reason'},x.text,' ',h('span',{class:'mono small mute'},'['+x.ref+']'))),
+  rec.risks.length>0&&h('div',{class:'notice warn'},h('b',{},'Rủi ro: '),rec.risks.map(x=>h('div',{},'• '+x))),
+  rec.fallback_reason&&h('div',{class:'small mute'},'Lý do dùng mẫu dự phòng: '+rec.fallback_reason),
+  rec.evidence&&rec.evidence.length>0&&h('details',{},h('summary',{},'Căn cứ trích từ báo giá/policy ('+rec.evidence.length+')'),rec.evidence.map(e=>h('div',{},h('div',{class:'small mono'},`chunk:${e.chunk_id} · ${e.quote_id} · ${e.source} · tr.${e.page}`),h('blockquote',{},e.text)))),
+  h('p',{class:'small mute'},'AI chỉ đề xuất. Người mua xác nhận vendor và người có thẩm quyền phê duyệt.')));
+ if(A.select&&sc.fresh)out.push(h('div',{class:'card'},h('h3',{},'Xác nhận lựa chọn'),note,h('div',{class:'row',style:'margin-top:8px'},
+  h('button',{class:'btn',onclick:()=>act(async()=>{await api(`/requests/${S.sel}/select`,{method:'POST',body:{quote_id:chosen,override_note:note.value}});await refresh()},'Đã chọn vendor')},'Chọn vendor'),
+  A.submit&&h('button',{class:'btn primary',onclick:()=>act(async()=>{await api(`/requests/${S.sel}/submit`,{method:'POST'});S.tab='approve';await refresh()},'Đã trình duyệt')},'Trình duyệt'))));
+ out.push(searchBox());return h('div',{},out)}
+function searchBox(){const q=h('input',{placeholder:'Tra cứu điều khoản, ví dụ: phạt giao trễ'}),res=h('div',{});
+ const go=async()=>{const r=await act(()=>api(`/requests/${S.sel}/search?q=`+encodeURIComponent(q.value)));if(!r)return;res.replaceChildren(...(r.hits.length?r.hits.map(x=>h('div',{},h('div',{class:'small mono'},`${x.scope==='policy'?'policy':x.quote_id} · ${x.source} · tr.${x.page} · ${x.section||''}`),h('blockquote',{},x.text))):[h('p',{class:'mute'},'Chưa tìm thấy điều khoản phù hợp.')]))};
+ q.addEventListener('keydown',e=>{if(e.key==='Enter')go()});return h('div',{class:'card'},h('h3',{},'Tra cứu điều khoản (RAG, chỉ trong hồ sơ này + policy)'),h('div',{class:'row'},h('div',{class:'grow'},q),h('button',{class:'btn',onclick:go},'Tìm')),res)}
+
+function approveTab(){const d=S.d,A=d.actions,out=[];const c=h('textarea',{placeholder:'Nhận xét (bắt buộc khi từ chối)'});
+ out.push(h('div',{class:'card scroll'},h('h3',{},'Lịch sử phê duyệt'),d.approvals.length?h('table',{},h('thead',{},h('tr',{},['Mã','Báo giá','Trạng thái','Người trình','Người duyệt','Nhận xét'].map(t=>h('th',{},t)))),h('tbody',{},d.approvals.map(a=>h('tr',{},h('td',{class:'mono'},a.id),h('td',{class:'mono'},a.quote_id),h('td',{},badge({pending:'chờ duyệt',approved:'đã duyệt',rejected:'từ chối',invalidated:'mất hiệu lực'}[a.status],{pending:'b-warn',approved:'b-ok',rejected:'b-bad',invalidated:'b-gray'}[a.status])),h('td',{},a.submitted_by),h('td',{},a.decided_by||'—'),h('td',{},a.comment||'—'))))):h('p',{class:'mute'},'Chưa có approval nào.')));
+ if(A.decide)out.push(h('div',{class:'card'},h('h3',{},'Quyết định của bạn'),h('p',{class:'small mute'},'Hệ thống kiểm tra hạn mức (POL-05), tách nhiệm vụ (POL-06) và payload chưa bị đổi ở backend.'),c,h('div',{class:'row',style:'margin-top:8px'},
+  h('button',{class:'btn primary',onclick:()=>act(async()=>{await api(`/requests/${S.sel}/decision`,{method:'POST',body:{decision:'approved',comment:c.value}});await refresh()},'Đã duyệt và tạo PR mô phỏng')},'Duyệt'),
+  h('button',{class:'btn danger',onclick:()=>act(async()=>{await api(`/requests/${S.sel}/decision`,{method:'POST',body:{decision:'rejected',comment:c.value}});await refresh()},'Đã từ chối')},'Từ chối'))));
+ if(A.create_pr&&!d.pr){const ap=[...d.approvals].reverse().find(a=>a.status==='approved');if(ap)out.push(h('div',{class:'card'},h('p',{},'Đã duyệt nhưng chưa có PR.'),h('button',{class:'btn primary',onclick:()=>act(async()=>{await api(`/requests/${S.sel}/create-pr`,{method:'POST',body:{approval_id:ap.id}});await refresh()},'Đã tạo PR')},'Tạo PR (an toàn khi bấm lặp)')))}
+ if(d.pr)out.push(h('div',{class:'card'},h('h3',{},'Phiếu mua sắm (mô phỏng) '+d.pr.id),h('table',{},h('tbody',{},[['Báo giá',d.pr.quote_id],['Nhà cung cấp',d.pr.vendor_id],['Giá trị',vnd(d.pr.total_vnd)],['Căn cứ approval',d.pr.approval_id],['Idempotency key',d.pr.idempotency_key],['Thời điểm',d.pr.created_at]].map(([k,v])=>h('tr',{},h('td',{},k),h('td',{class:'mono'},v)))))));
+ return h('div',{},out)}
+
+function logTab(){const box=h('div',{},h('p',{class:'mute'},'Đang tải…'));
+ Promise.all([api(`/requests/${S.sel}/audit`),S.user.role!=='requester'?api(`/requests/${S.sel}/traces`):Promise.resolve([])]).then(([au,tr])=>{box.replaceChildren(
+  h('div',{class:'card scroll'},h('h3',{},'Audit timeline'),h('table',{},h('thead',{},h('tr',{},['Thời điểm','Người thực hiện','Hành động','Chi tiết'].map(t=>h('th',{},t)))),h('tbody',{},au.map(x=>h('tr',{},h('td',{class:'mono small'},x.ts),h('td',{},x.actor),h('td',{class:'mono small'},x.action),h('td',{class:'small'},(x.after_json||'').slice(0,160))))))),
+  tr.length>0&&h('div',{class:'card scroll'},h('h3',{},'Agent trace (đã che dữ liệu nhạy cảm)'),h('table',{},h('thead',{},h('tr',{},['Run','Bước','Tool','Kết quả','Token','ms','LLM'].map(t=>h('th',{},t)))),h('tbody',{},tr.map(x=>h('tr',{},h('td',{class:'mono small'},x.run_id),h('td',{},x.step),h('td',{class:'mono'},x.tool),h('td',{class:'small'},x.ok?badge('ok','b-ok'):badge(x.error||'lỗi','b-bad')),h('td',{class:'n'},x.tokens),h('td',{class:'n'},x.latency_ms),h('td',{class:'small'},x.llm_mode))))))
+ )}).catch(e=>box.replaceChildren(h('div',{class:'notice bad'},e.message)));return box}
+
+function editReqDlg(){const r=S.d.request,dlg=h('dialog',{}),f={};const fld=(k,l,v)=>{f[k]=h('input',{type:'number',min:'1',value:String(v)});return [h('label',{},l),f[k]]};
+ dlg.append(h('h3',{},'Cập nhật hồ sơ '+r.id),h('p',{class:'small mute'},'Chỉ người yêu cầu được sửa. Sau khi sửa, chuyên viên mua sắm chạy lại AI agent.'),fld('budget_vnd','Ngân sách (VND)',r.budget_vnd),fld('quantity','Số lượng',r.quantity),fld('max_delivery_days','Cần giao trong (ngày)',r.max_delivery_days),
+  h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'btn primary',onclick:async()=>{const fields={};for(const[k,i]of Object.entries(f))fields[k]=i.value;const x=await act(()=>api('/requests/'+r.id,{method:'PATCH',body:{fields}}),'Đã cập nhật hồ sơ');if(x){dlg.close();dlg.remove();await refresh()}}},'Lưu'),h('button',{class:'btn',onclick:()=>{dlg.close();dlg.remove()}},'Huỷ')));
+ document.body.append(dlg);dlg.showModal()}
+function newReqDlg(){const dlg=h('dialog',{}),f={};const fld=(k,l,i)=>{f[k]=i;return [h('label',{},l),i]};
+ const cat=h('select',{},Object.entries(S.cfg.categories).map(([k,v])=>h('option',{value:k},v)));
+ dlg.append(h('h3',{},'Tạo yêu cầu mua sắm'),fld('title','Tiêu đề',h('input',{})),fld('category','Nhóm hàng',cat),fld('quantity','Số lượng',h('input',{type:'number',min:'1'})),fld('budget_vnd','Ngân sách (VND)',h('input',{type:'number',min:'1'})),fld('max_delivery_days','Cần giao trong (ngày)',h('input',{type:'number',min:'1',value:'30'})),
+  h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'btn primary',onclick:async()=>{const body={};for(const[k,i]of Object.entries(f))body[k]=i.value;const r=await act(()=>api('/requests',{method:'POST',body}));if(r){dlg.close();dlg.remove();await loadList();await open(r.id)}}},'Tạo yêu cầu'),h('button',{class:'btn',onclick:()=>{dlg.close();dlg.remove()}},'Huỷ')));
+ document.body.append(dlg);dlg.showModal()}
+function addQuoteDlg(){const dlg=h('dialog',{});const v=h('select',{},S.vendors.map(x=>h('option',{value:x.id},x.id+' · '+x.name+(x.status!=='active'?' (bị khoá)':'')))),t=h('textarea',{style:'min-height:130px',placeholder:'Dán nội dung báo giá (mỗi trường một dòng, ví dụ “Đơn giá: 28.500.000 VND (chưa gồm VAT)”)…'}),fi=h('input',{type:'file',accept:'.pdf,.csv,.json,.txt'});
+ dlg.append(h('h3',{},'Thêm báo giá'),h('label',{},'Nhà cung cấp'),v,h('label',{},'Tệp báo giá (PDF có text, CSV, JSON, TXT)'),fi,h('label',{},'…hoặc dán văn bản'),t,h('p',{class:'small mute'},'LLM sẽ trích xuất theo schema khi bạn chạy AI agent. Số liệu không có trong văn bản gốc sẽ bị đánh dấu chưa kiểm chứng.'),
+  h('div',{class:'row'},h('button',{class:'btn primary',onclick:async()=>{const body={vendor_id:v.value};if(fi.files[0]){const buf=new Uint8Array(await fi.files[0].arrayBuffer());let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));body.content_b64=btoa(s);body.filename=fi.files[0].name}else body.raw_text=t.value;
+   const r=await act(()=>api(`/requests/${S.sel}/quotes`,{method:'POST',body}),'Đã thêm báo giá — chạy lại AI agent để trích xuất');if(r){dlg.close();dlg.remove();await refresh()}}},'Thêm'),h('button',{class:'btn',onclick:()=>{dlg.close();dlg.remove()}},'Huỷ')));
+ document.body.append(dlg);dlg.showModal()}
+boot();
+</script>
+</body>
+</html>
